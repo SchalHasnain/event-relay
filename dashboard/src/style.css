@@ -1,0 +1,14 @@
+:root { --bg:#f6f7f9; --card:#fff; --ink:#18202b; --dim:#5a6678; --line:#dfe4ea; --ok:#0b7a4b; --bad:#b3261e; --wait:#8a5a00; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg:#12161c; --card:#1a2028; --ink:#e6eaf0; --dim:#9aa6b6; --line:#2d3641; --ok:#4cc38a; --bad:#ff8a80; --wait:#f0b64f; } }
+* { box-sizing: border-box; } body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+main { max-width: 1080px; margin: auto; padding: 24px 16px; } h1 { font-size: 20px; margin: 0; }
+button, input { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; } button { cursor: pointer; }
+form { max-width: 340px; margin: 15vh auto; display: grid; gap: 14px; } label { display: grid; gap: 4px; color: var(--dim); }
+header { display: flex; gap: 14px; align-items: center; } header button { margin-left: auto; }
+.dot::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--wait); margin-right: 6px; } .dot.live::before { background: var(--ok); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 20px 0; }
+.tiles > * { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; text-align: left; color: var(--dim); }
+.tiles b { display: block; font-size: 24px; color: var(--ink); font-variant-numeric: tabular-nums; } .tiles [aria-pressed=true] { border-color: currentColor; }
+.scroll { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 8px; } table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; } th { color: var(--dim); font-weight: 500; } tr:last-child td { border: 0; }
+.url { max-width: 260px; overflow: hidden; text-overflow: ellipsis; } .tag.delivered { color: var(--ok); } .tag.dead, [role=alert] { color: var(--bad); } .tag.pending, .tag.sending { color: var(--wait); } .empty { color: var(--dim); }
